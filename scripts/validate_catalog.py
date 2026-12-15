@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate data only. No contributor code execution or network access."""
-import argparse, json, os, re, subprocess, sys
+import argparse, ipaddress, json, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -22,6 +22,10 @@ def url(v):
     string(v,2048)
     u=urlsplit(v)
     require(not any(c.isspace() or ord(c)<32 for c in v) and u.scheme=='https' and u.hostname and not u.username and not u.password and u.port in (None,443) and '\\' not in v, 'invalid HTTPS URL')
+    try:
+        ipaddress.ip_address(u.hostname)
+    except ValueError: pass
+    else: raise ValueError('IP literals forbidden')
     require(u.hostname not in ('localhost','example.com','example.org','example.net') and '.' in u.hostname and not u.hostname.endswith(('.local','.internal','.localhost')), 'non-public or placeholder URL')
 def media(path):
     require(path.is_file() and not path.is_symlink() and path.stat().st_size<=LIMIT,'missing or oversized media')
@@ -56,6 +60,7 @@ def validate(path, root):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',default='.');p.add_argument('--base');p.add_argument('--head');a=p.parse_args();root=Path(a.root).resolve()
     if a.base and a.head:
+        require(re.fullmatch(r'[0-9a-f]{40}',a.base) and re.fullmatch(r'[0-9a-f]{40}',a.head),'invalid revision')
         raw=subprocess.check_output(['git','-C',str(root),'diff','--no-renames','--name-only','-z',a.base,a.head,'--']).decode()
         paths=[x for x in raw.split('\0') if x]
         require(bool(paths),'empty submission')
