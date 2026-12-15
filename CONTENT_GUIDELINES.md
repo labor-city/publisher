@@ -1,0 +1,3 @@
+# Content guidelines
+
+Accurate English metadata and official HTTPS play/store links. No stolen assets, impersonation, malicious downloads, illegal content, misleading ratings or fabricated claims. Declare monetization accurately. Raster images only: PNG/JPEG/WebP, max 5 MiB each; cover, icon and 1–6 distinct screenshots. No SVG, scripts, binaries or source. Automated checks inspect paths, fields, sizes and file signatures, not full decoding or remote link safety. Maintainer must verify visual content, actual ownership, store links, age suitability and playability before approval. No fabricated listings.
