@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "example-game",
+  "title": "Example Game (fictional)",
+  "tagline": "A sample manifest, not a listing.",
+  "description": "Replace this example with verified information about your released game.",
+  "developer": {
+    "name": "Example Studio",
+    "slug": "example-studio",
+    "website": null,
+    "github": null
+  },
+  "genres": [
+    "puzzle"
+  ],
+  "engine": "Godot",
+  "releaseStatus": "released",
+  "platforms": [
+    "web"
+  ],
+  "languages": [
+    "en"
+  ],
+  "pricing": {
+    "model": "free",
+    "containsAds": false,
+    "inAppPurchases": false
+  },
+  "links": {
+    "website": null,
+    "play": "https://example.com/",
+    "appStore": null,
+    "googlePlay": null,
+    "steam": null,
+    "itchio": null,
+    "trailer": null
+  },
+  "media": {
+    "cover": "assets/cover.webp",
+    "icon": "assets/icon.webp",
+    "screenshots": [
+      "assets/screenshot-01.webp"
+    ]
+  },
+  "rightsConfirmed": true
+}

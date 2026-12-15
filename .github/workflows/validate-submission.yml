@@ -1,0 +1,23 @@
+name: Validate submission
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run trusted base-branch validator
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git show "$BASE_SHA:scripts/validate_catalog.py" > "$RUNNER_TEMP/validate_catalog.py"
+          python3 "$RUNNER_TEMP/validate_catalog.py" --root . --base "$BASE_SHA" --head "$HEAD_SHA"
